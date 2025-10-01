@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator | Track Your Impact</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>🌍 Carbon Footprint Calculator</h1>
+                <p class="tagline">Calculate, Visualize & Reduce Your Daily Impact</p>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Input Section -->
+            <section class="input-section card">
+                <h2>📊 Enter Your Daily Activities</h2>
+                <form id="carbonForm">
+                    <!-- Travel Section -->
+                    <div class="form-group">
+                        <label for="travelDistance">
+                            <span class="icon">🚗</span>
+                            Travel Distance (km/day)
+                        </label>
+                        <input type="number" id="travelDistance" min="0" step="0.1" placeholder="e.g., 20" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transportMode">
+                            <span class="icon">🚌</span>
+                            Mode of Transport
+                        </label>
+                        <select id="transportMode" required>
+                            <option value="car">Car (Private)</option>
+                            <option value="bike">Bike/Motorcycle</option>
+                            <option value="bus">Bus</option>
+                            <option value="train">Train</option>
+                            <option value="walking">Walking/Cycling</option>
+                        </select>
+                    </div>
+
+                    <!-- Electricity Section -->
+                    <div class="form-group">
+                        <label for="electricity">
+                            <span class="icon">⚡</span>
+                            Electricity Usage (kWh/day)
+                        </label>
+                        <input type="number" id="electricity" min="0" step="0.1" placeholder="e.g., 10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="energySource">
+                            <span class="icon">🔌</span>
+                            Energy Source
+                        </label>
+                        <select id="energySource" required>
+                            <option value="coal">Coal/Normal Grid</option>
+                            <option value="renewable">Solar/Wind</option>
+                        </select>
+                    </div>
+
+                    <!-- Waste Section -->
+                    <div class="form-group">
+                        <label for="plasticWaste">
+                            <span class="icon">♻️</span>
+                            Plastic Waste (items/day)
+                        </label>
+                        <input type="number" id="plasticWaste" min="0" step="1" placeholder="e.g., 3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paperWaste">
+                            <span class="icon">📄</span>
+                            Paper Waste (items/day)
+                        </label>
+                        <input type="number" id="paperWaste" min="0" step="1" placeholder="e.g., 2" required>
+                    </div>
+
+                    <!-- Diet Section -->
+                    <div class="form-group">
+                        <label for="dietType">
+                            <span class="icon">🍽️</span>
+                            Diet Type
+                        </label>
+                        <select id="dietType" required>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="flexitarian">Flexitarian</option>
+                            <option value="non-vegetarian">Non-Vegetarian</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Calculate My Footprint</button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="card summary-card">
+                        <h3>Daily Emissions</h3>
+                        <p class="emission-value" id="dailyEmission">0</p>
+                        <p class="unit">kg CO₂</p>
+                    </div>
+                    <div class="card summary-card">
+                        <h3>Monthly Emissions</h3>
+                        <p class="emission-value" id="monthlyEmission">0</p>
+                        <p class="unit">kg CO₂</p>
+                    </div>
+                    <div class="card summary-card">
+                        <h3>Yearly Emissions</h3>
+                        <p class="emission-value" id="yearlyEmission">0</p>
+                        <p class="unit">tons CO₂</p>
+                    </div>
+                    <div class="card summary-card green-score">
+                        <h3>Green Score</h3>
+                        <p class="emission-value" id="greenScore">0</p>
+                        <p class="unit">/100</p>
+                    </div>
+                </div>
+
+                <!-- Comparison with Average -->
+                <div class="card comparison-card">
+                    <h3>📈 Comparison with Global Average</h3>
+                    <div class="comparison-content">
+                        <div class="comparison-bar">
+                            <div class="bar user-bar" id="userBar">
+                                <span class="bar-label">You: <span id="userYearly">0</span> tons/year</span>
+                            </div>
+                            <div class="bar average-bar">
+                                <span class="bar-label">Global Avg: 4.5 tons/year</span>
+                            </div>
+                        </div>
+                        <p class="comparison-message" id="comparisonMessage"></p>
+                    </div>
+                </div>
+
+                <!-- Badges Section -->
+                <div class="card badges-card">
+                    <h3>🏆 Your Achievements</h3>
+                    <div class="badges-container" id="badgesContainer">
+                        <!-- Badges will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Chart Section -->
+                <div class="card chart-card">
+                    <h3>📊 Emissions Breakdown</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-chart="pie">Pie Chart</button>
+                        <button class="chart-btn" data-chart="bar">Bar Chart</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emissionsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Suggestions Section -->
+                <div class="card suggestions-card">
+                    <h3>💡 Personalized Tips to Reduce Your Footprint</h3>
+                    <div class="suggestions-container" id="suggestionsContainer">
+                        <!-- Suggestions will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- History Comparison -->
+                <div class="card history-card" id="historyCard" style="display: none;">
+                    <h3>📅 Your Progress</h3>
+                    <div class="history-content">
+                        <div class="history-stat">
+                            <p class="history-label">Previous Footprint</p>
+                            <p class="history-value" id="previousFootprint">-</p>
+                        </div>
+                        <div class="history-stat">
+                            <p class="history-label">Current Footprint</p>
+                            <p class="history-value" id="currentFootprint">-</p>
+                        </div>
+                        <div class="history-stat">
+                            <p class="history-label">Change</p>
+                            <p class="history-value" id="footprintChange">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="shareBtn">
+                        <span>📤</span> Share Results
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <span>🔄</span> Calculate Again
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Carbon Footprint Calculator | Made with 💚 for Earth</p>
+        </footer>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Share Your Results</h3>
+            <p id="shareText"></p>
+            <button class="btn btn-primary" id="copyBtn">Copy to Clipboard</button>
+            <div class="share-message" id="shareMessage" style="display: none;">✅ Copied to clipboard!</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
